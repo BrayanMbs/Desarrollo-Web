@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinepolis TVMaze</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">Cinepolis</div>
+
+        <div class="acciones-header">
+            <label class="idioma-control" for="idioma">
+                <span class="sr-only">Language</span>
+                <select id="idioma" aria-label="Language">
+                    <option value="es">ES</option>
+                    <option value="en">EN</option>
+                </select>
+            </label>
+
+            <div class="favoritos-header" aria-live="polite">
+                <span aria-hidden="true">&hearts;</span>
+                <span id="contador-favoritos">0</span>
+                <span data-i18n="favoritos">Favoritos</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1 data-i18n="heroTitulo">Series y programas de TV</h1>
+            <p data-i18n="heroTexto">Explora shows populares, busca titulos y filtra por genero.</p>
+        </section>
+
+        <section class="buscador" aria-label="Buscar shows">
+            <form id="form-busqueda" class="form-busqueda">
+                <input
+                    id="busqueda"
+                    type="search"
+                    placeholder="Buscar serie o programa..."
+                    data-i18n-placeholder="buscarPlaceholder"
+                    autocomplete="off"
+                >
+                <button type="submit" data-i18n="buscar">Buscar</button>
+            </form>
+        </section>
+
+        <section class="categorias" aria-label="Filtrar por genero">
+            <button class="categoria activa" type="button" data-genero="" data-i18n="todas">
+                Todas
+            </button>
+            <button class="categoria" type="button" data-genero="action" data-i18n="accion">
+                Accion
+            </button>
+            <button class="categoria" type="button" data-genero="adventure" data-i18n="aventura">
+                Aventura
+            </button>
+            <button class="categoria" type="button" data-genero="animation" data-i18n="animacion">
+                Animacion
+            </button>
+            <button class="categoria" type="button" data-genero="comedy" data-i18n="comedia">
+                Comedia
+            </button>
+            <button class="categoria" type="button" data-genero="crime" data-i18n="crimen">
+                Crimen
+            </button>
+            <button class="categoria" type="button" data-genero="drama" data-i18n="drama">
+                Drama
+            </button>
+            <button class="categoria" type="button" data-genero="fantasy" data-i18n="fantasia">
+                Fantasia
+            </button>
+            <button class="categoria" type="button" data-genero="horror" data-i18n="terror">
+                Terror
+            </button>
+            <button class="categoria" type="button" data-genero="science-fiction" data-i18n="cienciaFiccion">
+                Ciencia Ficcion
+            </button>
+            <button class="categoria" type="button" data-genero="romance" data-i18n="romance">
+                Romance
+            </button>
+            <button class="categoria" type="button" data-genero="thriller" data-i18n="suspenso">
+                Suspenso
+            </button>
+        </section>
+
+        <section id="shows" class="shows" aria-live="polite">
+            <p class="cargando" data-i18n="cargando">Cargando shows...</p>
+        </section>
+
+        <nav class="paginacion" aria-label="Paginacion de shows">
+            <button id="pagina-anterior" type="button" data-i18n="anterior">Anterior</button>
+            <span>
+                <span data-i18n="pagina">Pagina</span>
+                <strong id="pagina-actual">1</strong>
+                <span data-i18n="de">de</span>
+                <strong id="total-paginas">1</strong>
+            </span>
+            <button id="pagina-siguiente" type="button" data-i18n="siguiente">Siguiente</button>
+        </nav>
+    </main>
+
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+            <button id="cerrar-modal" class="cerrar-modal" type="button" aria-label="Cerrar modal">
+                &times;
+            </button>
+
+            <img id="modal-imagen" src="" alt="">
+
+            <div class="modal-info">
+                <h2 id="modal-titulo"></h2>
+
+                <p>
+                    <strong data-i18n="estrenada">Estreno</strong>:
+                    <span id="modal-fecha"></span>
+                </p>
+
+                <p>
+                    <strong data-i18n="puntuacion">Puntuacion</strong>:
+                    <span id="modal-puntuacion"></span>
+                </p>
+
+                <p>
+                    <strong data-i18n="idioma">Idioma</strong>:
+                    <span id="modal-idioma"></span>
+                </p>
+
+                <p>
+                    <strong data-i18n="generos">Generos</strong>:
+                    <span id="modal-generos"></span>
+                </p>
+
+                <p>
+                    <strong data-i18n="estado">Estado</strong>:
+                    <span id="modal-estado"></span>
+                </p>
+
+                <p><strong data-i18n="sinopsis">Sinopsis</strong>:</p>
+                <p id="modal-descripcion"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p data-i18n="footerApi">Datos e imagenes proporcionados por TVMaze.</p>
+        <p data-i18n="footerCopy">© 2026 Cinepolis Demo. Proyecto academico.</p>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
