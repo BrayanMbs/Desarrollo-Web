@@ -11,7 +11,9 @@ html {
 body {
     min-height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
-    background: #141414;
+    background:
+        linear-gradient(180deg, rgba(9, 11, 18, .5), #111 420px),
+        #141414;
     color: #f8fafc;
 }
 
@@ -95,8 +97,21 @@ button {
 }
 
 .hero {
-    padding: clamp(40px, 7vw, 72px) 20px 18px;
+    position: relative;
+    overflow: hidden;
+    padding: clamp(48px, 8vw, 84px) 20px 22px;
     text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(180deg, rgba(20, 20, 20, .2), #141414),
+        url("https://static.tvmaze.com/uploads/images/original_untouched/1/4600.jpg") center 22% / cover;
+    opacity: .28;
 }
 
 .hero h1 {
@@ -190,21 +205,209 @@ button {
     font-weight: 800;
 }
 
+.avisos-servicios,
+.resenas,
+.anuncios {
+    width: min(1520px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.avisos-servicios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 6px;
+}
+
+.aviso-servicio {
+    border: 1px solid rgba(245, 197, 66, .2);
+    border-radius: 8px;
+    padding: 10px 13px;
+    background: rgba(245, 197, 66, .07);
+    color: #f8fafc;
+    line-height: 1.45;
+}
+
+.aviso-servicio {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    color: #fde68a;
+    font-size: 14px;
+}
+
+.resenas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(260px, 1fr));
+    gap: 12px;
+    padding-top: 12px;
+}
+
+.resena-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    min-height: 154px;
+    border: 1px solid rgba(245, 197, 66, .2);
+    border-radius: 8px;
+    padding: 16px;
+    background:
+        linear-gradient(180deg, rgba(245, 197, 66, .08), rgba(255, 255, 255, .025)),
+        #1f1f1f;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, .2);
+}
+
+.resena-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    background: #f5c542;
+    color: #141414;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.resena-contenido {
+    display: grid;
+    align-content: start;
+    gap: 7px;
+    min-width: 0;
+}
+
+.resena-encabezado {
+    display: grid;
+    gap: 2px;
+}
+
+.resena-encabezado strong {
+    color: #f5c542;
+    font-size: 18px;
+    line-height: 1.15;
+}
+
+.resena-encabezado span {
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.resena-rating {
+    color: #ffd866;
+    font-size: 14px;
+    letter-spacing: 0;
+}
+
+.resena-card p {
+    color: #dbe4ef;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.anuncios {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 12px;
+}
+
+.anuncio-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(130px, 36%) 1fr;
+    overflow: hidden;
+    min-height: 178px;
+    border: 1px solid rgba(245, 197, 66, .34);
+    border-radius: 8px;
+    background: #1f1f1f;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .24);
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.anuncio-card:hover {
+    border-color: rgba(245, 197, 66, .7);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, .34);
+    transform: translateY(-2px);
+}
+
+.anuncio-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #303030;
+}
+
+.anuncio-info {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 8px;
+    min-width: 0;
+    padding: 18px;
+}
+
+.anuncio-info span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    border: 1px solid rgba(245, 197, 66, .35);
+    border-radius: 999px;
+    padding: 4px 10px;
+    color: #f5c542;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.anuncio-info h2 {
+    color: #fff;
+    font-size: clamp(20px, 2vw, 27px);
+    line-height: 1.08;
+}
+
+.anuncio-info p {
+    color: #dbe4ef;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.anuncio-info button {
+    min-height: 38px;
+    border: none;
+    border-radius: 8px;
+    padding: 0 14px;
+    background: #f5c542;
+    color: #141414;
+    font-weight: 800;
+    transition: background .2s, transform .2s;
+}
+
+.anuncio-info button:hover {
+    background: #ffd866;
+    transform: translateY(-1px);
+}
+
 .shows {
-    width: min(1180px, calc(100% - 32px));
+    width: min(1520px, calc(100% - 32px));
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: clamp(16px, 3vw, 26px);
-    padding: 26px 0 30px;
+    grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+    justify-content: center;
+    gap: 14px;
+    padding: 18px 0 30px;
 }
 
 .card {
     position: relative;
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: 276px 176px;
     overflow: hidden;
     min-width: 0;
+    width: 100%;
+    height: 452px;
     border: 1px solid rgba(248, 250, 252, .1);
     border-radius: 8px;
     background: #242424;
@@ -223,7 +426,7 @@ button {
     align-items: center;
     justify-content: center;
     width: 100%;
-    aspect-ratio: 2 / 3;
+    height: 276px;
     object-fit: cover;
     background: #303030;
     color: #94a3b8;
@@ -239,7 +442,8 @@ button {
     display: grid;
     align-content: start;
     gap: 8px;
-    min-height: 158px;
+    min-height: 0;
+    height: 176px;
     padding: 16px;
 }
 
@@ -254,9 +458,13 @@ button {
 }
 
 .card p {
+    display: -webkit-box;
+    overflow: hidden;
     color: #cbd5e1;
     font-size: 14px;
     line-height: 1.45;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
 }
 
 .btn-favorito {
@@ -428,13 +636,40 @@ button {
     }
 
     .shows {
-        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-        width: min(100% - 24px, 1180px);
+        grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+        gap: 12px;
+        width: min(100% - 24px, 1520px);
+    }
+
+    .anuncios {
+        grid-template-columns: 1fr;
+    }
+
+    .resenas {
+        grid-template-columns: 1fr;
+    }
+
+    .anuncio-card {
+        grid-template-columns: 1fr;
+    }
+
+    .anuncio-card img {
+        aspect-ratio: 16 / 8;
+        height: auto;
     }
 
     .card-info {
-        min-height: 148px;
+        height: 164px;
         padding: 14px;
+    }
+
+    .card {
+        grid-template-rows: 224px 164px;
+        height: 388px;
+    }
+
+    .poster {
+        height: 224px;
     }
 
     .card h2 {
@@ -475,6 +710,7 @@ button {
     }
 
     .shows {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 }

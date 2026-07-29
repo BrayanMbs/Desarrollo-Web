@@ -1,0 +1,161 @@
+const translations = {
+    es: {
+        titlePage: "Cinepolis TVMaze",
+        favorites: "Favoritos",
+        heroTitle: "Series y programas de TV",
+        heroText: "Explora shows populares, busca titulos y filtra por genero.",
+        searchPlaceholder: "Buscar serie o programa...",
+        search: "Buscar",
+        all: "Todas",
+        action: "Accion",
+        adventure: "Aventura",
+        animation: "Animacion",
+        comedy: "Comedia",
+        crime: "Crimen",
+        drama: "Drama",
+        fantasy: "Fantasia",
+        horror: "Terror",
+        scienceFiction: "Ciencia Ficcion",
+        romance: "Romance",
+        thriller: "Suspenso",
+        loading: "Cargando shows...",
+        noResults: "No se encontraron shows.",
+        loadError: "No se pudieron cargar los shows.",
+        previous: "Anterior",
+        next: "Siguiente",
+        page: "Pagina",
+        of: "de",
+        premiered: "Estreno",
+        rating: "Puntuacion",
+        language: "Idioma",
+        genres: "Generos",
+        status: "Estado",
+        summary: "Sinopsis",
+        noPoster: "Sin poster",
+        noDate: "Sin fecha",
+        noVotes: "Sin votos",
+        notAvailable: "N/D",
+        noSummary: "Este show no tiene sinopsis disponible.",
+        addFavorite: "Agregar a favoritos",
+        reviewsDown: "Resenas no disponibles. El catalogo sigue operativo.",
+        adsDown: "Anuncios no disponibles. El catalogo sigue operativo.",
+        footerApi: "Datos e imagenes proporcionados por TVMaze.",
+        footerCopy: "(c) 2026 Cinepolis Demo. Proyecto academico."
+    },
+    en: {
+        titlePage: "Cinepolis TVMaze",
+        favorites: "Favorites",
+        heroTitle: "TV shows and programs",
+        heroText: "Explore popular shows, search titles, and filter by genre.",
+        searchPlaceholder: "Search show or program...",
+        search: "Search",
+        all: "All",
+        action: "Action",
+        adventure: "Adventure",
+        animation: "Animation",
+        comedy: "Comedy",
+        crime: "Crime",
+        drama: "Drama",
+        fantasy: "Fantasy",
+        horror: "Horror",
+        scienceFiction: "Science Fiction",
+        romance: "Romance",
+        thriller: "Thriller",
+        loading: "Loading shows...",
+        noResults: "No shows found.",
+        loadError: "The shows could not be loaded.",
+        previous: "Previous",
+        next: "Next",
+        page: "Page",
+        of: "of",
+        premiered: "Premiered",
+        rating: "Rating",
+        language: "Language",
+        genres: "Genres",
+        status: "Status",
+        summary: "Summary",
+        noPoster: "No poster",
+        noDate: "No date",
+        noVotes: "No votes",
+        notAvailable: "N/A",
+        noSummary: "This show has no summary available.",
+        addFavorite: "Add to favorites",
+        reviewsDown: "Reviews are not available. The catalog is still working.",
+        adsDown: "Ads are not available. The catalog is still working.",
+        footerApi: "Data and images provided by TVMaze.",
+        footerCopy: "(c) 2026 Cinepolis Demo. Academic project."
+    }
+};
+
+const legacyKeys = {
+    tituloPagina: "titlePage",
+    favoritos: "favorites",
+    heroTitulo: "heroTitle",
+    heroTexto: "heroText",
+    buscarPlaceholder: "searchPlaceholder",
+    buscar: "search",
+    todas: "all",
+    accion: "action",
+    aventura: "adventure",
+    animacion: "animation",
+    comedia: "comedy",
+    crimen: "crime",
+    drama: "drama",
+    fantasia: "fantasy",
+    terror: "horror",
+    cienciaFiccion: "scienceFiction",
+    romance: "romance",
+    suspenso: "thriller",
+    cargando: "loading",
+    sinResultados: "noResults",
+    errorCarga: "loadError",
+    anterior: "previous",
+    siguiente: "next",
+    pagina: "page",
+    de: "of",
+    estrenada: "premiered",
+    puntuacion: "rating",
+    idioma: "language",
+    generos: "genres",
+    estado: "status",
+    sinopsis: "summary",
+    footerApi: "footerApi",
+    footerCopy: "footerCopy"
+};
+
+let currentLanguage = localStorage.getItem("language") || "es";
+
+export function t(key) {
+    const normalizedKey = legacyKeys[key] || key;
+    return translations[currentLanguage][normalizedKey] ||
+        translations.es[normalizedKey] ||
+        key;
+}
+
+export function setLanguage(language) {
+    currentLanguage = translations[language] ? language : "es";
+    localStorage.setItem("language", currentLanguage);
+}
+
+export function getLanguage() {
+    return currentLanguage;
+}
+
+export function applyStaticTexts() {
+    document.documentElement.lang = currentLanguage;
+    document.title = t("titlePage");
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        element.textContent = t(element.dataset.i18n);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        element.placeholder = t(element.dataset.i18nPlaceholder);
+    });
+
+    const selector = document.getElementById("idioma");
+
+    if (selector) {
+        selector.value = currentLanguage;
+    }
+}

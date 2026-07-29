@@ -1,0 +1,43 @@
+const REVIEW_DELAY = 850;
+
+export async function fetchUserReviews() {
+    await wait(REVIEW_DELAY);
+
+    if (shouldFail("forceReviewFailure")) {
+        throw new Error("Endpoint de resenas no disponible");
+    }
+
+    return [
+        {
+            movieId: 1,
+            author: "Ana",
+            role: "Fan de estrenos",
+            rating: 5,
+            text: "Gran seleccion para maraton. La interfaz permite encontrar opciones rapido."
+        },
+        {
+            movieId: 2,
+            author: "Luis",
+            role: "Critico invitado",
+            rating: 4,
+            text: "Buen ritmo y variedad. El catalogo se mantiene estable aunque fallen servicios secundarios."
+        },
+        {
+            movieId: 3,
+            author: "Marta",
+            role: "Usuario premium",
+            rating: 5,
+            text: "Recomendado para descubrir series. Los filtros hacen mas facil elegir que ver."
+        }
+    ];
+}
+
+function shouldFail(forcedKey) {
+    return localStorage.getItem(forcedKey) === "true";
+}
+
+function wait(milliseconds) {
+    return new Promise(resolve => {
+        setTimeout(resolve, milliseconds);
+    });
+}
