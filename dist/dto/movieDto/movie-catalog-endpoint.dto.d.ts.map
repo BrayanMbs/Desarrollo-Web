@@ -1,0 +1,1 @@
+{"version":3,"file":"movie-catalog-endpoint.dto.d.ts","sourceRoot":"","sources":["../../../src/dto/movieDto/movie-catalog-endpoint.dto.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,qBAAqB,EAAE,MAAM,gCAAgC,CAAC;AAC5E,OAAO,KAAK,EAAE,aAAa,EAAE,MAAM,uBAAuB,CAAC;AAE3D,MAAM,MAAM,uBAAuB,GAAG,aAAa,EAAE,GAAG,qBAAqB,EAAE,CAAC"}
